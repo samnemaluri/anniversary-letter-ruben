@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ruben 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Roboto:wght@400;500&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe6eb; /* light pink background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Envelope container */
+  .envelope-container {
+    perspective: 1000px;
+  }
+
+  .envelope {
+    width: 300px;
+    height: 200px;
+    background: #ffb6c1; /* light pink envelope */
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Envelope flap with red kisses pattern */
+  .flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 50%;
+    background: repeating-linear-gradient(
+      45deg,
+      red 0 10px,
+      transparent 10px 20px
+    );
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transform-origin: top;
+    transition: transform 1s;
+  }
+
+  /* Letter inside envelope */
+  .letter {
+    width: 280px;
+    height: 180px;
+    background: #fff0f5; /* very light pink */
+    border-radius: 8px;
+    position: absolute;
+    top: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 1s, transform 1s;
+    overflow-y: auto;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .letter.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Envelope open animation */
+  .envelope.open .flap {
+    transform: rotateX(-180deg);
+  }
+
+  /* Letter font for heading */
+  .letter h2 {
+    font-family: 'Sacramento', cursive;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+  }
+
+  /* Scrollbar styling for letter */
+  .letter::-webkit-scrollbar {
+    width: 6px;
+  }
+  .letter::-webkit-scrollbar-thumb {
+    background: #ff6f91;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 400px) {
+    .envelope {
+      width: 250px;
+      height: 160px;
+    }
+    .letter {
+      width: 230px;
+      height: 140px;
+      font-size: 14px;
+      padding: 15px;
+    }
+    .letter h2 {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope-container">
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter" id="letter">
+      <h2>Dear Ruben,</h2>
+      <p>
+        We are going to be one year together!! I just wanted to do something cute and try this out because it really excites me. I’m so so so happy that I got the chance to meet you, know and understand you, and create special memories I will always hold close to my heart. Sometime’s I wish the outcome could be different and than we could really be together and grow in life together, but I guess that this is also okay for now. I am just grateful that I have you by my side and hoping that we can spend our future together. You are the best thing that’s happened to me. You make me feel so alive, at peace, make me laugh so much. I want to have all the good times with you. I hope that even through difficult times we will be there for each other and always help to lift one another up. I found you and I cannot imagine my future without you being in it, us loving one another. Thank you for choosing me, loving me, and being the best version of yourself to me. I love you my bby, so so much. Mwaahhhh.
+      </p>
+      <p style="margin-top:20px;">With love,<br>Samy ❤️</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openEnvelope() {
+    const envelope = document.querySelector('.envelope');
+    const letter = document.getElementById('letter');
+    envelope.classList.add('open');
+    letter.classList.add('show');
+  }
+</script>
+
+</body>
+</html>
